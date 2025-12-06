@@ -1,0 +1,105 @@
+.main {
+    padding: 20px;
+    padding-bottom: 100px;
+    min-height: 100vh;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.header h1 {
+    font-size: 1.5rem;
+    color: var(--text-main);
+}
+
+.monthNav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+}
+
+.calendarGrid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 32px;
+}
+
+.dayLabel {
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    padding-bottom: 8px;
+}
+
+.dateCell {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    position: relative;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.dateCell:hover {
+    background-color: var(--light-surface);
+}
+
+.today {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.dot {
+    width: 4px;
+    height: 4px;
+    background-color: var(--primary-blue);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 6px;
+}
+
+.timeline h2 {
+    font-size: 1.125rem;
+    margin-bottom: 16px;
+    color: var(--text-main);
+}
+
+.eventCard {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.time {
+    font-weight: 600;
+    color: var(--primary-blue);
+    width: 80px;
+    font-size: 0.875rem;
+}
+
+.details h3 {
+    font-size: 1rem;
+    margin-bottom: 2px;
+}
+
+.details p {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}

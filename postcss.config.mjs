@@ -1,8 +1,8 @@
 /** @type {import('postcss-load-config').Config} */
 const config = {
   plugins: {
-    '@tailwindcss/postcss': {},
+    // Add plugins here if needed, e.g. autoprefixer
   },
-}
+};
 
-export default config
+export default config;

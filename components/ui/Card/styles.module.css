@@ -1,0 +1,27 @@
+.card {
+    background-color: var(--white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    overflow: hidden;
+}
+
+.card:hover {
+    /* Optional hover effect, can be disabled by consumer via className if needed */
+}
+
+.padding-none {
+    padding: 0;
+}
+
+.padding-sm {
+    padding: 12px;
+}
+
+.padding-md {
+    padding: 20px;
+}
+
+.padding-lg {
+    padding: 32px;
+}

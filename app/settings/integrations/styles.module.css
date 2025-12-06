@@ -1,0 +1,160 @@
+.main {
+    padding: 20px;
+    min-height: 100vh;
+    background-color: var(--light-surface);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.backBtn {
+    color: var(--text-main);
+    padding: 8px;
+    margin-left: -8px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.backBtn:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.header h1 {
+    font-size: 1.5rem;
+    color: var(--text-main);
+}
+
+.section {
+    margin-bottom: 32px;
+}
+
+.sectionTitle {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    margin-left: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.125rem;
+}
+
+.info {
+    flex: 1;
+}
+
+.info h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.statusText {
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.textConnected {
+    color: var(--accent-green);
+}
+
+.textDisconnected {
+    color: var(--text-secondary);
+}
+
+.textLimited {
+    color: var(--accent-amber);
+}
+
+.actionBtn {
+    font-size: 0.75rem;
+    height: 32px;
+    padding: 0 12px;
+}
+
+.cardFooter {
+    border-top: 1px solid var(--light-surface);
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.suiDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.suiLabel {
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.suiValue {
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: var(--primary-blue);
+    background: rgba(76, 126, 255, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.syncActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lastSynced {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.syncBtn {
+    color: var(--primary-blue);
+    padding: 4px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.syncBtn:hover {
+    background-color: rgba(76, 126, 255, 0.1);
+}
