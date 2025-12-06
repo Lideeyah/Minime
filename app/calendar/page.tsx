@@ -1,59 +1,73 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { BottomNav } from '@/components/ui/BottomNav';
 import { Card } from '@/components/ui/Card';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import styles from './styles.module.css';
 
 export default function CalendarPage() {
-    const days = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
-    const dates = Array.from({ length: 31 }, (_, i) => i + 1);
+    const [isTidying, setIsTidying] = useState(false);
+
+    const handleTidyUp = () => {
+        setIsTidying(true);
+        setTimeout(() => {
+            setIsTidying(false);
+            alert("I've optimized your schedule! Moved 'Deep Work' to 10 AM to avoid conflicts.");
+        }, 2000);
+    };
 
     return (
         <main className={styles.main}>
             <header className={styles.header}>
                 <h1>Calendar</h1>
-                <div className={styles.monthNav}>
-                    <button><ChevronLeft size={24} /></button>
-                    <span>December 2025</span>
-                    <button><ChevronRight size={24} /></button>
+                <div className={styles.dateSelector}>
+                    <span className={styles.activeDate}>Today</span>
+                    <span>Dec 7</span>
+                    <span>Dec 8</span>
                 </div>
             </header>
 
-            <div className={styles.calendarGrid}>
-                {days.map(day => (
-                    <div key={day} className={styles.dayLabel}>{day}</div>
-                ))}
-                {/* Offset for Dec 1st 2025 (Monday) */}
-                <div />
-                {dates.map(date => (
-                    <div key={date} className={styles.dateCell}>
-                        <span className={date === 6 ? styles.today : ''}>{date}</span>
-                        {date === 6 && <div className={styles.dot} />}
-                        {date === 10 && <div className={styles.dot} />}
-                        {date === 25 && <div className={styles.dot} style={{ background: '#F8B84A' }} />}
-                    </div>
-                ))}
+            <div className={styles.timeline}>
+                {/* Time Indicators */}
+                <div className={styles.timeColumn}>
+                    <span>9 AM</span>
+                    <span>10 AM</span>
+                    <span>11 AM</span>
+                    <span>12 PM</span>
+                    <span>1 PM</span>
+                    <span>2 PM</span>
+                    <span>3 PM</span>
+                </div>
+
+                {/* Events */}
+                <div className={styles.eventsColumn}>
+                    <Card className={styles.eventCard} style={{ top: '60px', height: '60px', background: '#E3F2FD' }}>
+                        <h3>Team Sync</h3>
+                        <p>9:00 - 10:00</p>
+                    </Card>
+                    <Card className={styles.eventCard} style={{ top: '140px', height: '90px', background: '#FFF3E0' }}>
+                        <h3>Deep Work</h3>
+                        <p>10:30 - 12:00</p>
+                    </Card>
+                    <Card className={styles.eventCard} style={{ top: '300px', height: '60px', background: '#E8F5E9' }}>
+                        <h3>Lunch with Sarah</h3>
+                        <p>1:00 - 2:00</p>
+                    </Card>
+                </div>
             </div>
 
-            <div className={styles.timeline}>
-                <h2>Upcoming</h2>
-                <Card className={styles.eventCard}>
-                    <div className={styles.time}>10:00 AM</div>
-                    <div className={styles.details}>
-                        <h3>Design Review</h3>
-                        <p>Today • Zoom</p>
-                    </div>
-                </Card>
-                <Card className={styles.eventCard}>
-                    <div className={styles.time}>Dec 10</div>
-                    <div className={styles.details}>
-                        <h3>Project Launch</h3>
-                        <p>All Day • Office</p>
-                    </div>
-                </Card>
-            </div>
+            {/* Tidy Up FAB */}
+            <button className={styles.tidyBtn} onClick={handleTidyUp} disabled={isTidying}>
+                {isTidying ? (
+                    <div className={styles.spinner} />
+                ) : (
+                    <>
+                        <Sparkles size={20} />
+                        <span>Tidy Up</span>
+                    </>
+                )}
+            </button>
 
             <BottomNav />
         </main>

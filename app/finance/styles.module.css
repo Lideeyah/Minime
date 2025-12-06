@@ -1,0 +1,193 @@
+.main {
+    padding: 20px;
+    padding-bottom: 100px;
+    min-height: 100vh;
+    background-color: var(--light-surface);
+}
+
+.header {
+    margin-bottom: 32px;
+}
+
+.header h1 {
+    font-size: 2rem;
+    color: var(--text-main);
+    margin-bottom: 24px;
+}
+
+.balanceCard {
+    background: var(--primary-blue);
+    border-radius: 24px;
+    padding: 32px;
+    color: var(--white);
+    box-shadow: 0 10px 30px rgba(76, 126, 255, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.balanceLabel {
+    font-size: 0.875rem;
+    opacity: 0.8;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.balanceAmount {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.balanceContext {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.875rem;
+    opacity: 0.9;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 6px 12px;
+    border-radius: 100px;
+}
+
+.divider {
+    opacity: 0.5;
+}
+
+.actionsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.actionBtn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.actionIcon {
+    width: 56px;
+    height: 56px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.actionBtn:active .actionIcon {
+    transform: scale(0.95);
+}
+
+.actionBtn span {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.section {
+    margin-bottom: 32px;
+}
+
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.sectionHeader h2 {
+    font-size: 1.125rem;
+    color: var(--text-main);
+}
+
+.activityList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.activityCard {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.activityIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.activityInfo {
+    flex: 1;
+}
+
+.activityInfo h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.activityInfo p {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.activityAmount {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.goalsList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.goalCard {
+    padding: 20px;
+}
+
+.goalHeader {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.goalHeader h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.goalHeader span {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.progressBar {
+    height: 8px;
+    background: var(--light-surface);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    background: var(--accent-green);
+    border-radius: 4px;
+}

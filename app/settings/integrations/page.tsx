@@ -2,11 +2,11 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Button } from '@/components/ui/Button';
+import { ChevronLeft, CheckCircle, X, AlertCircle, Shield } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
-import { ChevronLeft, CheckCircle, AlertCircle, RefreshCw, X } from 'lucide-react';
-import styles from './styles.module.css';
+import { Button } from '@/components/ui/Button';
 import clsx from 'clsx';
+import styles from './styles.module.css';
 
 type ConnectionStatus = 'connected' | 'disconnected' | 'limited';
 
@@ -101,6 +101,14 @@ function IntegrationCard({ item, onToggle }: { item: Integration, onToggle: () =
                         {item.status === 'limited' && <AlertCircle size={12} />}
                         {item.details}
                     </p>
+
+                    {/* Verified on Sui Badge for OLS */}
+                    {item.id === 'ols' && item.status === 'connected' && (
+                        <div className={styles.suiBadge}>
+                            <Shield size={12} />
+                            <span>Verified on Sui</span>
+                        </div>
+                    )}
                 </div>
                 <Button
                     variant={item.status === 'connected' ? 'ghost' : 'secondary'}
@@ -108,21 +116,9 @@ function IntegrationCard({ item, onToggle }: { item: Integration, onToggle: () =
                     onClick={onToggle}
                     className={styles.actionBtn}
                 >
-                    {item.status === 'connected' ? 'Unlink' : 'Connect'}
+                    {item.status === 'connected' ? 'Disconnect' : 'Connect'}
                 </Button>
             </div>
-            {item.status === 'connected' && (
-                <div className={styles.cardFooter}>
-                    <div className={styles.suiDetails}>
-                        <span className={styles.suiLabel}>Permission Object</span>
-                        <span className={styles.suiValue}>0x8a...2b</span>
-                    </div>
-                    <div className={styles.syncActions}>
-                        <span className={styles.lastSynced}>Synced: Just now</span>
-                        <button className={styles.syncBtn}><RefreshCw size={14} /></button>
-                    </div>
-                </div>
-            )}
         </Card>
     );
 }

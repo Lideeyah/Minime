@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import { Mic, Bell, Wallet, ArrowRight } from 'lucide-react';
+import { Mic, Bell, Wallet, ArrowRight, Shield } from 'lucide-react';
 import styles from './styles.module.css';
 import clsx from 'clsx';
 
@@ -160,8 +160,8 @@ export default function OnboardingPage() {
                                 <h3>Identity Created</h3>
                                 <p className={styles.address}>0x71...39a2</p>
                                 <div className={styles.suiObjectBadge}>
-                                    <span className={styles.badgeLabel}>Sui Object ID</span>
-                                    <span className={styles.badgeValue}>0x4a...9f</span>
+                                    <Shield size={12} className={styles.badgeIcon} />
+                                    <span className={styles.badgeValue}>Identity Secured on Sui</span>
                                 </div>
                             </>
                         ) : (

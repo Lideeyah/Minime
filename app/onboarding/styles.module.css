@@ -172,24 +172,24 @@
 
 .suiObjectBadge {
     margin-top: 12px;
-    background: rgba(255, 255, 255, 0.2);
-    padding: 6px 10px;
-    border-radius: 6px;
+    background: rgba(75, 210, 127, 0.1);
+    padding: 6px 12px;
+    border-radius: 100px;
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent-green);
+    border: 1px solid rgba(75, 210, 127, 0.2);
 }
 
-.badgeLabel {
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    opacity: 0.8;
-    letter-spacing: 0.05em;
+.badgeIcon {
+    width: 14px;
+    height: 14px;
 }
 
 .badgeValue {
-    font-family: monospace;
     font-size: 0.75rem;
-    font-weight: 500;
+    font-weight: 600;
+    letter-spacing: 0.02em;
 }

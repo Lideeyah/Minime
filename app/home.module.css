@@ -151,41 +151,6 @@
 }
 
 .memoryText {
-    font-size: 1rem;
-    color: var(--text-main);
-    margin-bottom: 12px;
-    font-style: italic;
-}
-
-.suiBadge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.75rem;
-    color: var(--text-secondary);
-    background: rgba(0, 0, 0, 0.03);
-    padding: 4px 8px;
-    border-radius: 100px;
-}
-
-.suiDot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #3898EC;
-    box-shadow: 0 0 8px rgba(75, 210, 127, 0.4);
-}
-
-.objectId {
-    font-family: monospace;
-    margin-left: 4px;
-    opacity: 0.7;
-}
-
-.micButton {
-    position: fixed;
-    bottom: 32px;
-    left: 50%;
     transform: translateX(-50%);
     width: 64px;
     height: 64px;
