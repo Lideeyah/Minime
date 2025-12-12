@@ -1,20 +1,32 @@
 'use client';
 
+
 import React, { useState } from 'react';
 import { BottomNav } from '@/components/ui/BottomNav';
 import { Card } from '@/components/ui/Card';
+import { Button } from '@/components/ui/Button';
+import { Modal } from '@/components/ui/Modal';
 import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import clsx from 'clsx';
 import styles from './styles.module.css';
 
 export default function CalendarPage() {
     const [isTidying, setIsTidying] = useState(false);
+    const [selectedDate, setSelectedDate] = useState('Today');
+    const [showModal, setShowModal] = useState(false);
+    const [modalMessage, setModalMessage] = useState('');
 
     const handleTidyUp = () => {
         setIsTidying(true);
         setTimeout(() => {
             setIsTidying(false);
-            alert("I've optimized your schedule! Moved 'Deep Work' to 10 AM to avoid conflicts.");
+            setModalMessage("I've optimized your schedule! Moved 'Deep Work' to 10 AM to avoid conflicts.");
+            setShowModal(true);
         }, 2000);
+    };
+
+    const handleDateClick = (date: string) => {
+        setSelectedDate(date);
     };
 
     return (
@@ -22,9 +34,15 @@ export default function CalendarPage() {
             <header className={styles.header}>
                 <h1>Calendar</h1>
                 <div className={styles.dateSelector}>
-                    <span className={styles.activeDate}>Today</span>
-                    <span>Dec 7</span>
-                    <span>Dec 8</span>
+                    {['Today', 'Dec 7', 'Dec 8'].map(date => (
+                        <span
+                            key={date}
+                            className={clsx(styles.dateOption, selectedDate === date && styles.activeDate)}
+                            onClick={() => handleDateClick(date)}
+                        >
+                            {date}
+                        </span>
+                    ))}
                 </div>
             </header>
 
@@ -40,20 +58,28 @@ export default function CalendarPage() {
                     <span>3 PM</span>
                 </div>
 
-                {/* Events */}
+                {/* Events - Mocked for Today, empty for others for now */}
                 <div className={styles.eventsColumn}>
-                    <Card className={styles.eventCard} style={{ top: '60px', height: '60px', background: '#E3F2FD' }}>
-                        <h3>Team Sync</h3>
-                        <p>9:00 - 10:00</p>
-                    </Card>
-                    <Card className={styles.eventCard} style={{ top: '140px', height: '90px', background: '#FFF3E0' }}>
-                        <h3>Deep Work</h3>
-                        <p>10:30 - 12:00</p>
-                    </Card>
-                    <Card className={styles.eventCard} style={{ top: '300px', height: '60px', background: '#E8F5E9' }}>
-                        <h3>Lunch with Sarah</h3>
-                        <p>1:00 - 2:00</p>
-                    </Card>
+                    {selectedDate === 'Today' ? (
+                        <>
+                            <Card className={styles.eventCard} style={{ top: '60px', height: '60px', background: '#E3F2FD' }}>
+                                <h3>Team Sync</h3>
+                                <p>9:00 - 10:00</p>
+                            </Card>
+                            <Card className={styles.eventCard} style={{ top: '140px', height: '90px', background: '#FFF3E0' }}>
+                                <h3>Deep Work</h3>
+                                <p>10:30 - 12:00</p>
+                            </Card>
+                            <Card className={styles.eventCard} style={{ top: '300px', height: '60px', background: '#E8F5E9' }}>
+                                <h3>Lunch with Sarah</h3>
+                                <p>1:00 - 2:00</p>
+                            </Card>
+                        </>
+                    ) : (
+                        <div style={{ paddingTop: '100px', textAlign: 'center', color: '#999' }}>
+                            <p>No events scheduled</p>
+                        </div>
+                    )}
                 </div>
             </div>
 
@@ -70,6 +96,22 @@ export default function CalendarPage() {
             </button>
 
             <BottomNav />
+
+            <Modal
+                isOpen={showModal}
+                onClose={() => setShowModal(false)}
+                title="Schedule Optimized"
+                type="center"
+            >
+                <div style={{ padding: '20px', textAlign: 'center' }}>
+                    <p style={{ marginBottom: '20px', color: '#666' }}>
+                        {modalMessage}
+                    </p>
+                    <Button variant="primary" onClick={() => setShowModal(false)} fullWidth>
+                        Great, thanks!
+                    </Button>
+                </div>
+            </Modal>
         </main>
     );
 }

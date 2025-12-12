@@ -1,7 +1,7 @@
 .main {
     padding: 20px;
     min-height: 100vh;
-    background-color: var(--light-surface);
+    background-color: var(--background);
 }
 
 .header {
@@ -31,7 +31,7 @@
 
 .subtitle {
     font-size: 0.875rem;
-    color: var(--text-secondary);
+    color: var(--text-sub);
 }
 
 .tabs {
@@ -47,12 +47,12 @@
     border-radius: 20px;
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--text-secondary);
+    color: var(--text-sub);
     transition: all 0.2s;
 }
 
 .activeTab {
-    background-color: var(--primary-blue);
+    background-color: var(--primary);
     color: var(--white);
 }
 
@@ -102,7 +102,7 @@
 .objectId {
     font-family: monospace;
     font-size: 0.75rem;
-    color: var(--text-secondary);
+    color: var(--text-sub);
     background: rgba(0, 0, 0, 0.05);
     padding: 2px 6px;
     border-radius: 4px;
@@ -112,14 +112,15 @@
 .badge {
     font-size: 0.75rem;
     font-weight: 600;
-    color: var(--accent-green);
+    color: #027A48;
     background: rgba(75, 210, 127, 0.1);
     padding: 4px 8px;
     border-radius: 100px;
 }
 
 .details {
-    background: var(--light-surface);
+    background: #FFFFFF;
+    border: 1px solid var(--stroke);
     border-radius: 8px;
     padding: 12px;
     margin-bottom: 16px;
@@ -135,7 +136,7 @@
 }
 
 .detailRow span:first-child {
-    color: var(--text-secondary);
+    color: var(--text-sub);
 }
 
 .detailRow span:last-child {
