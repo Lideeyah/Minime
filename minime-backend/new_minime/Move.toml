@@ -1,0 +1,8 @@
+[package]
+name = "minime"
+edition = "2024"
+
+
+
+[addresses]
+minime = "0x1460b662ed9e8ec7c7948cb6a060d63112dcfe4847a92b5f8d19998dafe1c2c4"
