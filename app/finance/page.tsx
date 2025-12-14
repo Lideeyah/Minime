@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { Plus, X } from "lucide-react";
 import { BottomNav } from "@/components/ui/BottomNav";
+import AutomationBuilder from "@/components/finance/AutomationBuilder";
 
 export default function FinancePage() {
     const [activeTab, setActiveTab] = useState("overview");
@@ -64,6 +65,9 @@ export default function FinancePage() {
                     </div>
                 </div>
             </section>
+
+            {/* Automation Builder */}
+            <AutomationBuilder />
 
             {/* Activity Sections */}
             <div className="grid gap-6">
