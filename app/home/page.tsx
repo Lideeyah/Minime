@@ -18,6 +18,7 @@ import { useUI } from "@/context/UIContext";
 import { useUser } from "@/context/UserContext";
 import { useMemo } from "react";
 import type { AgentLogEntry } from "@/types/agent";
+import { useSuiFeed } from "@/hooks/useSuiFeed";
 
 export default function HomePage() {
   const router = useRouter();
@@ -56,10 +57,35 @@ export default function HomePage() {
     [],
   );
 
-  const logsToRender = (agentLogs.length ? agentLogs : fallbackLogs).slice(
-    0,
-    3,
-  );
+  const { data: suiFeed } = useSuiFeed();
+
+  const suiLogs: AgentLogEntry[] = useMemo(() => {
+    if (!suiFeed) return [];
+    const memories = (suiFeed.memories || []).map((evt) => ({
+      id: `memory-${evt.id}`,
+      action: "On-chain Memory",
+      detail: `Walrus blob ${(evt.payload.walrus_blob_id as string) || "—"}`,
+      status: "info" as const,
+      timestamp: evt.timestamp,
+      hash: evt.id.slice(0, 8),
+    }));
+    const automations = (suiFeed.automations || []).map((evt) => ({
+      id: `automation-${evt.id}`,
+      action: "Automation Updated",
+      detail: `Ref ${evt.payload.automation_id || evt.id}`,
+      status: "info" as const,
+      timestamp: evt.timestamp,
+      hash: evt.id.slice(0, 8),
+    }));
+    return [...memories, ...automations];
+  }, [suiFeed]);
+
+  const logsToRender = useMemo(() => {
+    const base = agentLogs.length ? agentLogs : fallbackLogs;
+    return [...suiLogs, ...base]
+      .sort((a, b) => b.timestamp - a.timestamp)
+      .slice(0, 3);
+  }, [agentLogs, fallbackLogs, suiLogs]);
 
   const formatRelativeTime = (timestamp: number) => {
     const diff = Date.now() - timestamp;

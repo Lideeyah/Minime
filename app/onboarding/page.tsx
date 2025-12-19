@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import React, { useState, useEffect, useMemo } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import {
@@ -25,11 +25,12 @@ type Step = "profile" | "permissions" | "wallet" | "shortcuts" | "walkthrough";
 
 export default function OnboardingPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [step, setStep] = useState<Step>("profile");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
 
-  const { toggleConnection, isConnected } = useIntegrations();
+  const { toggleConnection, isConnected, refreshIntegrations } = useIntegrations();
   const { profile, saveProfile } = useUser();
 
   // Real Wallet Hook
@@ -37,6 +38,10 @@ export default function OnboardingPage() {
   const [walletConnected, setWalletConnected] = useState(false);
   const [authLoading, setAuthLoading] = useState<string | null>(null);
   const [sponsoredTxs, setSponsoredTxs] = useState(true);
+  const [connectionBanner, setConnectionBanner] = useState<
+    | { type: "success" | "error"; message: string }
+    | null
+  >(null);
 
   useEffect(() => {
     if (currentAccount?.address) {
@@ -59,6 +64,17 @@ export default function OnboardingPage() {
   const handleProfileContinue = () => {
     saveProfile({ name, email });
     nextStep("permissions");
+  };
+
+  const handleGoogleConnect = () => {
+    if (!email) {
+      setConnectionBanner({ type: "error", message: "Please add your email before connecting Google." });
+      return;
+    }
+    setAuthLoading("gcal");
+    const redirect = encodeURIComponent("/onboarding");
+    const target = `/api/oauth/google/start?email=${encodeURIComponent(email)}&redirect=${redirect}`;
+    window.location.href = target;
   };
 
   const handlePopupAuth = (
@@ -115,6 +131,26 @@ export default function OnboardingPage() {
       }
     }
   };
+
+  const searchSignature = useMemo(() => searchParams?.toString(), [searchParams]);
+
+  useEffect(() => {
+    if (!searchSignature) return;
+    const params = new URLSearchParams(searchSignature);
+    const integration = params.get("integration");
+    const statusParam = params.get("status");
+    const message = params.get("message");
+
+    if (integration === "google") {
+      if (statusParam === "success") {
+        setConnectionBanner({ type: "success", message: "Google Calendar connected successfully." });
+        refreshIntegrations();
+      } else if (statusParam === "error" && message) {
+        setConnectionBanner({ type: "error", message });
+      }
+      router.replace("/onboarding");
+    }
+  }, [searchSignature, refreshIntegrations, router]);
 
   return (
     <div className={styles.container}>
@@ -181,51 +217,96 @@ export default function OnboardingPage() {
             I need access to these to automate your tasks.
           </p>
 
+          {connectionBanner && (
+            <div
+              className={clsx(
+                "w-full rounded-xl px-4 py-3 text-sm mb-4",
+                connectionBanner.type === "success"
+                  ? "bg-[#ecfdf3] text-[#027a48] border border-[#abefc6]"
+                  : "bg-[#fef3f2] text-[#b42318] border border-[#fee4e2]",
+              )}
+            >
+              {connectionBanner.message}
+            </div>
+          )}
+
           <div className="space-y-3 w-full mt-6">
-            <div className="flex items-center justify-between p-4 border border-[#EAECF0] rounded-xl bg-white">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#E0F2FE] flex items-center justify-center text-[#026AA2]">
-                  <Calendar size={20} />
+            <div className="p-4 border border-[#EAECF0] rounded-2xl bg-white shadow-sm">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[#E0F2FE] flex items-center justify-center text-[#026AA2]">
+                    <Calendar size={20} />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-semibold text-[#101828]">
+                      Google Calendar
+                    </h3>
+                    <p className="text-[11px] text-[#667085]">
+                      Real-time sync for tasks & automations
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-sm font-semibold text-[#101828]">
-                    Google Calendar
-                  </h3>
-                  <p className="text-[10px] text-[#667085]">
-                    Schedule meetings
-                  </p>
+                {isConnected("gcal") && (
+                  <span className="text-[10px] font-semibold text-[#12B76A] bg-[#ECFDF3] px-2 py-1 rounded-full">
+                    Connected
+                  </span>
+                )}
+              </div>
+              <div className="grid grid-cols-2 gap-3 mt-4 text-[11px] text-[#667085]">
+                <div className="rounded-xl bg-[#F9FAFB] p-3">
+                  <p className="font-semibold text-[#101828] text-xs">Scopes</p>
+                  <p>Read/Write events</p>
+                </div>
+                <div className="rounded-xl bg-[#F9FAFB] p-3">
+                  <p className="font-semibold text-[#101828] text-xs">Used For</p>
+                  <p>Scheduling + automations</p>
                 </div>
               </div>
               <Button
                 size="sm"
+                className="mt-4 w-full"
                 variant={isConnected("gcal") ? "primary" : "secondary"}
-                onClick={() => handlePopupAuth("google", "gcal")}
+                onClick={handleGoogleConnect}
                 isLoading={authLoading === "gcal"}
               >
-                {isConnected("gcal") ? "Connected" : "Connect"}
+                {isConnected("gcal") ? "Reauthorize Google" : "Connect Google"}
               </Button>
             </div>
 
-            <div className="flex items-center justify-between p-4 border border-[#EAECF0] rounded-xl bg-white">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#0078D4] flex items-center justify-center text-white">
-                  <Mail size={20} />
+            <div className="p-4 border border-[#E4E7EC] rounded-2xl bg-gradient-to-r from-[#F4F6FB] to-white shadow-inner">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[#0078D4] flex items-center justify-center text-white">
+                    <Mail size={20} />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-semibold text-[#101828]">
+                      Outlook 365
+                    </h3>
+                    <p className="text-[11px] text-[#667085]">Secure via Microsoft OAuth</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-sm font-semibold text-[#101828]">
-                    Outlook
-                  </h3>
-                  <p className="text-[10px] text-[#667085]">Sync Emails</p>
-                </div>
+                <span className="text-[10px] font-semibold text-[#B54708] bg-[#FFFAEB] px-2 py-1 rounded-full">
+                  Preview
+                </span>
               </div>
+              <ul className="text-[11px] text-[#475467] mt-3 space-y-2">
+                <li>• Separate work & personal calendars</li>
+                <li>• Deep sync with Teams & Planner</li>
+                <li>• Admin consent flow mirrored for demo</li>
+              </ul>
               <Button
                 size="sm"
-                variant={isConnected("outlook") ? "primary" : "secondary"}
+                className="mt-4 w-full"
+                variant="secondary"
                 onClick={() => handlePopupAuth("outlook", "outlook")}
                 isLoading={authLoading === "outlook"}
               >
-                {isConnected("outlook") ? "Connected" : "Connect"}
+                {isConnected("outlook") ? "Connected" : "Launch Microsoft OAuth"}
               </Button>
+              <p className="text-[10px] text-center text-[#667085] mt-2">
+                This is a guided mock while we finish the production integration.
+              </p>
             </div>
           </div>
 

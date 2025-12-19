@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { AlertCircle, ArrowRight, CheckCircle2, Loader2, Activity } from "lucide-react";
 import { MOVE_TARGETS } from "@/app/config";
+import { useSuiFeed } from "@/hooks/useSuiFeed";
 
 type AutomationResult = {
     status: string;
@@ -27,6 +28,28 @@ const initialForm = {
     frequencyMs: "86400000",
 };
 
+const shorten = (value?: string | number, chars = 4) => {
+    if (!value && value !== 0) return "—";
+    const stringValue = String(value);
+    return stringValue.length <= chars * 2
+        ? stringValue
+        : `${stringValue.slice(0, chars)}…${stringValue.slice(-chars)}`;
+};
+
+const formatEventType = (type?: string) => {
+    if (!type) return "Automation";
+    const parts = type.split("::");
+    return parts[parts.length - 1];
+};
+
+const formatEventTime = (timestamp?: number) => {
+    if (!timestamp) return "now";
+    return new Date(timestamp).toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+    });
+};
+
 export default function AutomationBuilder() {
     const [form, setForm] = useState(initialForm);
     const [result, setResult] = useState<AutomationResult | null>(null);
@@ -34,6 +57,8 @@ export default function AutomationBuilder() {
         "idle",
     );
     const [error, setError] = useState<string | null>(null);
+    const { data: suiFeed, isLoading: feedLoading, error: feedError } = useSuiFeed(20000);
+    const automationSignals = suiFeed?.automations?.slice(0, 3) ?? [];
 
     const updateField = (field: keyof typeof form, value: string) => {
         setForm((prev) => ({ ...prev, [field]: value }));
@@ -236,6 +261,76 @@ export default function AutomationBuilder() {
                     )}
                 </div>
             )}
+
+            <div className="rounded-2xl border border-[#EAECF0] bg-white p-4 space-y-4">
+                <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                        <Activity size={18} className="text-[#7F56D9]" />
+                        <div>
+                            <p className="text-sm font-semibold text-[#101828]">
+                                On-chain automations
+                            </p>
+                            <p className="text-xs text-[#667085]">
+                                Direct feed from Move automation events
+                            </p>
+                        </div>
+                    </div>
+                    <span className="text-xs font-mono text-[#475467]">
+                        {feedLoading ? "Syncing…" : "Live"}
+                    </span>
+                </div>
+
+                {feedError && (
+                    <div className="text-xs text-[#B42318] flex items-center gap-1">
+                        <AlertCircle size={12} /> {feedError}
+                    </div>
+                )}
+
+                {!feedError && automationSignals.length === 0 && (
+                    <p className="text-sm text-[#475467]">
+                        No automation pulses detected in the latest checkpoints.
+                    </p>
+                )}
+
+                {automationSignals.length > 0 && (
+                    <div className="space-y-3">
+                        {automationSignals.map((event) => {
+                            const payload = event.payload as Record<string, unknown>;
+                            const automationId = payload?.["automation_id"] as
+                                | string
+                                | undefined;
+                            const owner = payload?.["owner"] as string | undefined;
+                            return (
+                                <div
+                                    key={event.id}
+                                    className="border border-[#EAECF0] rounded-2xl p-3 bg-[#F9FAFB]"
+                                >
+                                    <div className="flex items-center justify-between text-sm font-semibold text-[#101828]">
+                                        <span>{formatEventType(event.type)}</span>
+                                        <span className="text-xs text-[#12B76A]">
+                                            {formatEventTime(event.timestamp)}
+                                        </span>
+                                    </div>
+                                    <div className="mt-2 grid grid-cols-2 gap-3 text-xs text-[#475467] font-mono">
+                                        <div>
+                                            <p className="text-[10px] uppercase text-[#98A2B3]">
+                                                Automation
+                                            </p>
+                                            <p>{shorten(automationId)}</p>
+                                        </div>
+                                        <div>
+                                            <p className="text-[10px] uppercase text-[#98A2B3]">
+                                                Owner
+                                            </p>
+                                            <p>{shorten(owner)}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                )}
+            </div>
         </div>
     );
 }

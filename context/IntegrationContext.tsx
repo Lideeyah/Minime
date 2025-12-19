@@ -1,6 +1,7 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { useUser } from '@/context/UserContext';
 
 export type ConnectionStatus = 'connected' | 'disconnected' | 'limited';
 
@@ -19,11 +20,13 @@ interface IntegrationContextType {
     integrations: Integration[];
     toggleConnection: (id: string) => void;
     isConnected: (id: string) => boolean;
+    refreshIntegrations: (emailOverride?: string) => Promise<void>;
 }
 
 const IntegrationContext = createContext<IntegrationContextType | undefined>(undefined);
 
 export function IntegrationProvider({ children }: { children: React.ReactNode }) {
+    const { profile } = useUser();
     const [integrations, setIntegrations] = useState<Integration[]>([
         { id: 'gcal', name: 'Google Calendar', type: 'calendar', status: 'disconnected', icon: 'G', iconColor: '#EA4335', iconBg: '#FCE8E6', details: 'Read/Write access' },
         { id: 'outlook', name: 'Outlook Calendar', type: 'calendar', status: 'disconnected', icon: 'O', iconColor: '#0078D4', iconBg: '#E6F3FC', details: 'Not connected' },
@@ -58,6 +61,31 @@ export function IntegrationProvider({ children }: { children: React.ReactNode })
         localStorage.setItem('minime_integrations', JSON.stringify(integrations));
     }, [integrations]);
 
+    const refreshIntegrations = useCallback(async (emailOverride?: string) => {
+        const email = emailOverride || profile?.email;
+        if (!email) return;
+        try {
+            const res = await fetch(`/api/integrations/status?email=${encodeURIComponent(email)}`);
+            if (!res.ok) return;
+            const payload = await res.json();
+            setIntegrations(prev => prev.map(integration => {
+                const remote = payload[integration.id];
+                if (!remote) return integration;
+                return {
+                    ...integration,
+                    status: remote.status as ConnectionStatus,
+                    details: remote.details ?? integration.details,
+                };
+            }));
+        } catch (error) {
+            console.error('Failed to refresh integrations', error);
+        }
+    }, [profile?.email]);
+
+    useEffect(() => {
+        refreshIntegrations();
+    }, [refreshIntegrations]);
+
     const toggleConnection = (id: string) => {
         setIntegrations(prev => prev.map(i => {
             if (i.id === id) {
@@ -72,7 +100,7 @@ export function IntegrationProvider({ children }: { children: React.ReactNode })
     };
 
     return (
-        <IntegrationContext.Provider value={{ integrations, toggleConnection, isConnected }}>
+        <IntegrationContext.Provider value={{ integrations, toggleConnection, isConnected, refreshIntegrations }}>
             {children}
         </IntegrationContext.Provider>
     );

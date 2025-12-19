@@ -5,12 +5,11 @@ import { getFullnodeUrl } from "@mysten/sui/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "@mysten/dapp-kit/dist/index.css";
 import { ReactNode, useMemo } from "react";
-import { SUI_NETWORK } from "@/app/config";
+import { CUSTOM_NETWORK_RPC, SUI_NETWORK } from "@/app/config";
 
-const FALLBACK_NETWORK = (SUI_NETWORK || "testnet") as "devnet" | "testnet" | "mainnet" | "localnet";
-const DEFAULT_RPC = getFullnodeUrl(FALLBACK_NETWORK);
-const ENV_RPC = process.env.NEXT_PUBLIC_SUI_RPC_URL;
-const NETWORK_NAME = process.env.NEXT_PUBLIC_SUI_NETWORK || FALLBACK_NETWORK;
+const DEFAULT_RPC = getFullnodeUrl(SUI_NETWORK);
+const ENV_RPC = process.env.NEXT_PUBLIC_SUI_RPC_URL || CUSTOM_NETWORK_RPC;
+const NETWORK_NAME = SUI_NETWORK;
 
 const queryClient = new QueryClient();
 
